@@ -155,3 +155,8 @@ def test_prueba_requiere_token(cliente):
     assert cliente.post("/prueba", json={"mensaje": "hola"}).status_code == 401
     r = cliente.post("/prueba", json={"mensaje": "hola"}, headers={"X-Admin-Token": "admin"})
     assert r.json() == {"respuesta": "eco: hola"}
+
+
+def test_privacidad(cliente):
+    r = cliente.get("/privacidad")
+    assert r.status_code == 200 and "Política de privacidad" in r.text

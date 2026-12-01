@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel
 from sqlalchemy import insert
 from sqlalchemy.exc import IntegrityError
@@ -28,6 +28,34 @@ app = FastAPI(title="Bot de stock por WhatsApp", lifespan=lifespan)
 @app.get("/")
 def salud():
     return {"estado": "ok"}
+
+
+@app.get("/privacidad", response_class=HTMLResponse)
+def privacidad():
+    """Política de privacidad pública (Meta la exige para publicar la app)."""
+    empresa = config.NOMBRE_EMPRESA
+    return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política de privacidad - {empresa}</title>
+<style>body{{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}}</style>
+</head><body>
+<h1>Política de privacidad</h1>
+<p>Este servicio es un asistente de consultas de inventario por WhatsApp de uso interno para el
+equipo de ventas de {empresa}.</p>
+<h2>Datos que tratamos</h2>
+<p>Número de teléfono de WhatsApp de los vendedores autorizados y el texto de sus consultas.
+No recopilamos datos de clientes finales.</p>
+<h2>Para qué los usamos</h2>
+<p>Solo para responder consultas sobre stock, precios y productos, y mantener el contexto de la
+conversación. Las consultas se procesan con un proveedor de inteligencia artificial para generar
+la respuesta.</p>
+<h2>Conservación y seguridad</h2>
+<p>El historial se guarda en una base de datos privada y no se vende ni se comparte con terceros
+con fines comerciales.</p>
+<h2>Tus derechos</h2>
+<p>Puedes solicitar el acceso o la eliminación de tus datos escribiendo al administrador del
+servicio en {empresa}.</p>
+</body></html>"""
 
 
 # ---------- Webhook de WhatsApp ----------
