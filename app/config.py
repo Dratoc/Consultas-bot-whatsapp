@@ -29,6 +29,13 @@ if _db.startswith("postgres://"):
 elif _db.startswith("postgresql://"):
     _db = _db.replace("postgresql://", "postgresql+psycopg://", 1)
 DATABASE_URL = _db
+if "://" not in DATABASE_URL:
+    raise RuntimeError(
+        f"DATABASE_URL no es una dirección válida (empieza con {DATABASE_URL[:14]!r}). "
+        "En Railway: servicio del bot > Variables > New Variable > Add Reference y elige "
+        "DATABASE_URL de la base PostgreSQL. Si escribes ${{Postgres.DATABASE_URL}} a mano, "
+        "'Postgres' debe ser el nombre exacto del cuadro de la base."
+    )
 
 # Carga productos de ejemplo si la tabla está vacía
 SEED_DEMO = os.getenv("SEED_DEMO", "true").lower() == "true"
