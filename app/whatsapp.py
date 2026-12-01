@@ -40,6 +40,24 @@ def extraer_mensajes(payload: dict) -> list[dict]:
     return salida
 
 
+def suscribir_cuenta() -> None:
+    """Suscribe la cuenta de WhatsApp Business a esta app (sin esto Meta no reenvía mensajes).
+
+    Es idempotente: si ya está suscrita, Meta responde éxito igual. Nunca detiene el arranque.
+    """
+    if not (config.WHATSAPP_WABA_ID and config.WHATSAPP_TOKEN):
+        return
+    url = f"https://graph.facebook.com/{config.GRAPH_API_VERSION}/{config.WHATSAPP_WABA_ID}/subscribed_apps"
+    try:
+        r = httpx.post(url, headers={"Authorization": f"Bearer {config.WHATSAPP_TOKEN}"}, timeout=15)
+        if r.status_code < 400:
+            log.info("Cuenta de WhatsApp suscrita a la app: %s", r.text)
+        else:
+            log.error("No se pudo suscribir la cuenta de WhatsApp (%s): %s", r.status_code, r.text)
+    except httpx.HTTPError as e:
+        log.error("Error al suscribir la cuenta de WhatsApp: %s", e)
+
+
 async def enviar_texto(numero: str, texto: str) -> None:
     url = f"https://graph.facebook.com/{config.GRAPH_API_VERSION}/{config.WHATSAPP_PHONE_NUMBER_ID}/messages"
     headers = {"Authorization": f"Bearer {config.WHATSAPP_TOKEN}"}

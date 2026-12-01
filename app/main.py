@@ -19,6 +19,7 @@ log = logging.getLogger("main")
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     db.inicializar()
+    await run_in_threadpool(whatsapp.suscribir_cuenta)
     yield
 
 

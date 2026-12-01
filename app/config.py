@@ -13,9 +13,12 @@ def _lista(valor: str) -> set[str]:
 # --- WhatsApp (Meta Cloud API) ---
 WHATSAPP_TOKEN = os.getenv("WHATSAPP_TOKEN", "")
 WHATSAPP_PHONE_NUMBER_ID = os.getenv("WHATSAPP_PHONE_NUMBER_ID", "")
+# Identificador de la cuenta de WhatsApp Business (WABA). Si está, el bot suscribe la cuenta
+# a la app al arrancar, para que Meta le reenvíe los mensajes entrantes al webhook.
+WHATSAPP_WABA_ID = os.getenv("WHATSAPP_WABA_ID", "")
 WHATSAPP_VERIFY_TOKEN = os.getenv("WHATSAPP_VERIFY_TOKEN", "")
 WHATSAPP_APP_SECRET = os.getenv("WHATSAPP_APP_SECRET", "")  # para validar la firma de Meta
-GRAPH_API_VERSION = os.getenv("GRAPH_API_VERSION", "v23.0")
+GRAPH_API_VERSION = os.getenv("GRAPH_API_VERSION", "v25.0")
 
 # --- IA ---
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
